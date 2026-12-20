@@ -38,6 +38,9 @@ export default defineConfig(({ command }) => ({
           path: "/",
         },
         {
+          path: "/api-reference",
+        },
+        {
           path: "/api/search",
           sitemap: { exclude: true },
         },

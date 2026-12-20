@@ -1,0 +1,47 @@
+---
+title: Overview
+description: Build, run and monitor Phoneflow voice agents programmatically.
+---
+
+The Phoneflow API allows you to do from your code what you do in the dashboard: configure agents, connect phone numbers, place calls and read their results.
+
+## Authentication
+
+To get started, create a Phoneflow API Key:
+
+1. Navigate to [Settings > API keys](https://app.getphoneflow.com/settings/api-keys) and click **Create API key**.
+2. Give it a name, choose when it expires and the actions it can perform on each resource, such as **Read** on Calls or **Create** on Agents.
+3. Click **Create API key** and copy it. After you close the dialog you won't be able to see it again.
+
+Then send it in every request:
+
+```bash
+curl https://api.getphoneflow.com/v1/agents \
+  -H "x-api-key: pf_your_api_key"
+```
+
+You can edit a key's permissions or revoke it at any time from the same page.
+
+## Agents and versions
+
+Editing an agent with [Update an agent](/api-reference/agents/updateAgent) updates its draft configuration. [Publishing](/api-reference/agents/publishAgent) creates an immutable snapshot of the draft configuration with the next version number.
+
+Calls run the draft unless you pass the `agentVersionId` of a published version. Pin production calls to a version, and keep iterating on the draft without affecting them.
+
+## Calls
+
+[Placing a call](/api-reference/calls/createCall) returns `202 Accepted` right away: the call is queued, then rings, connects and ends on its own. Follow it with [webhooks](/api-reference/webhooks/createWebhook), which receive `call.started`, `call.ended` and `call.extraction_completed` events, or read it later with [Get a call](/api-reference/calls/getCall).
+
+Webhook requests are signed with [Standard Webhooks](https://www.standardwebhooks.com/) using the webhook's secret, which is returned only when you create the webhook.
+
+## Pagination
+
+Only [list calls](/api-reference/calls/listCalls) and [list contacts](/api-reference/contacts/listContacts) are paginated, with `page` (starting at 1) and `pageSize` (default 20, at most 100). Their response includes the `total` along with the `items` of the page. Other list endpoints return every item at once.
+
+## Errors
+
+Errors return a JSON body with an `error` message, such as `{ "error": "Agent not found" }`. Each endpoint page lists the errors it can return.
+
+## Rate limits
+
+Each API key can make up to 600 requests per minute. Above that, requests return `429` with `{ "error": "Too many requests" }` until the minute window resets.

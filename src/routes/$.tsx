@@ -1,7 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import { createServerFn } from "@tanstack/react-start";
-import { docs, source } from "@/lib/source";
+import { docs } from "@/lib/collections";
+import { source } from "@/lib/source";
 import {
   DocsBody,
   DocsDescription,
@@ -15,6 +16,9 @@ import { staticFunctionMiddleware } from "@tanstack/start-static-server-function
 import { useFumadocsLoader } from "fumadocs-core/source/client";
 import { Suspense, use } from "react";
 import { useMDXComponents } from "@/components/mdx";
+import { createOpenAPIPage } from "fumadocs-openapi/ui";
+
+const OpenAPIPage = createOpenAPIPage();
 
 const clientDocs = docs.client();
 
@@ -116,6 +120,8 @@ const loader = createServerFn({
       description: page.data.description!,
       markdownUrl: encodeMarkdownUrl(page.slugs, page.locale),
       pageTree: await source.serializePageTree(source.getPageTree()),
+      openapi:
+        page.type === "openapi" ? page.data.getOpenAPIPageProps() : undefined,
     };
   });
 
@@ -151,20 +157,29 @@ function Content({
 }
 
 function Page() {
-  const { pageTree, path, title, description, markdownUrl } =
+  const { pageTree, path, title, description, markdownUrl, openapi } =
     useFumadocsLoader(Route.useLoaderData());
 
   return (
     <DocsLayout {...baseOptions()} tree={pageTree}>
       <Link to={markdownUrl} hidden />
-      <Suspense>
-        <Content
-          path={path}
-          title={title}
-          description={description}
-          markdownUrl={markdownUrl}
-        />
-      </Suspense>
+      {openapi ? (
+        <DocsPage full>
+          <DocsTitle>{title}</DocsTitle>
+          <DocsBody>
+            <OpenAPIPage {...openapi} />
+          </DocsBody>
+        </DocsPage>
+      ) : (
+        <Suspense>
+          <Content
+            path={path}
+            title={title}
+            description={description}
+            markdownUrl={markdownUrl}
+          />
+        </Suspense>
+      )}
     </DocsLayout>
   );
 }
