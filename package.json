@@ -13,29 +13,29 @@
     "format": "biome format --write"
   },
   "dependencies": {
-    "@tanstack/react-router": "1.170.18",
-    "@tanstack/react-start": "1.168.32",
-    "@tanstack/start-static-server-functions": "1.167.19",
-    "cn": "^0.2.4",
-    "fumadocs-core": "16.14.0",
-    "fumadocs-mdx": "15.2.2",
-    "fumadocs-ui": "npm:@fumadocs/base-ui@16.14.0",
-    "lucide-react": "^1.33.0",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "use-sync-external-store": "1.6.0"
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "@tanstack/start-static-server-functions": "1.167.45",
+    "cn": "^0.5.2",
+    "fumadocs-core": "17.0.2",
+    "fumadocs-mdx": "16.1.5",
+    "fumadocs-ui": "npm:@fumadocs/base-ui@17.0.2",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "use-sync-external-store": "1.7.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.10",
-    "@tailwindcss/vite": "^4.3.3",
+    "@biomejs/biome": "^2.6.11",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/mdx": "^2.0.14",
-    "@types/node": "^26.2.0",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
-    "@vitejs/plugin-react": "^6.1.0",
-    "serve": "^14.2.6",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^6.0.3",
-    "vite": "^8.2.2"
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "serve": "^14.2.8",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
   }
 }

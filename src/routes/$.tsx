@@ -23,6 +23,8 @@ import { useFumadocsLoader } from "fumadocs-core/source/client";
 import { Suspense, use } from "react";
 import { useMDXComponents } from "@/components/mdx";
 
+const clientDocs = docs.client();
+
 export const Route = createFileRoute("/$")({
   component: Page,
   loader: async ({ params }) => {
@@ -30,7 +32,7 @@ export const Route = createFileRoute("/$")({
 
     try {
       const data = await loader({ data: slugs });
-      await docs.getPage(data.path)?.preload();
+      await clientDocs.getPage(data.path)?.preload();
       return data;
     } catch {
       throw notFound();
@@ -124,8 +126,18 @@ const loader = createServerFn({
     };
   });
 
-function Content({ path, markdownUrl }: { path: string; markdownUrl: string }) {
-  const page = docs.getPage(path);
+function Content({
+  path,
+  title,
+  description,
+  markdownUrl,
+}: {
+  path: string;
+  title: string;
+  description: string;
+  markdownUrl: string;
+}) {
+  const page = clientDocs.getPage(path);
   if (!page) throw new Error(`unknown page: ${path}`);
 
   const { toc } = use(page.load());
@@ -133,8 +145,8 @@ function Content({ path, markdownUrl }: { path: string; markdownUrl: string }) {
 
   return (
     <DocsPage toc={toc}>
-      <DocsTitle>{page.title}</DocsTitle>
-      <DocsDescription>{page.description}</DocsDescription>
+      <DocsTitle>{title}</DocsTitle>
+      <DocsDescription>{description}</DocsDescription>
       <div className="flex flex-row gap-2 items-center border-b -mt-4 pb-6">
         <MarkdownCopyButton markdownUrl={markdownUrl} />
         <ViewOptionsPopover
@@ -150,15 +162,19 @@ function Content({ path, markdownUrl }: { path: string; markdownUrl: string }) {
 }
 
 function Page() {
-  const { pageTree, path, markdownUrl } = useFumadocsLoader(
-    Route.useLoaderData(),
-  );
+  const { pageTree, path, title, description, markdownUrl } =
+    useFumadocsLoader(Route.useLoaderData());
 
   return (
     <DocsLayout {...baseOptions()} tree={pageTree}>
       <Link to={markdownUrl} hidden />
       <Suspense>
-        <Content path={path} markdownUrl={markdownUrl} />
+        <Content
+          path={path}
+          title={title}
+          description={description}
+          markdownUrl={markdownUrl}
+        />
       </Suspense>
     </DocsLayout>
   );
