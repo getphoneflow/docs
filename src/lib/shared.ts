@@ -1,9 +1,10 @@
-export const appName = "PhoneFlow Docs";
+export const appName = "Phoneflow Docs";
 export const siteUrl = "https://docs.getphoneflow.com";
-export const siteDescription = "PhoneFlow Docs";
+export const siteDescription = "Phoneflow Docs";
 export const docsRoute = "/";
 
-export const logoPath = "/favicon.svg";
+export const faviconPath = "/favicon.svg";
+export const logoPath = "/logo.svg";
 export const ogImagePath = "/og.png";
 export const ogImageWidth = 1200;
 export const ogImageHeight = 630;
